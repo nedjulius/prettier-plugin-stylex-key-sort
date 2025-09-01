@@ -78,7 +78,10 @@ function stylexKeySort(
     return;
   }
 
-  for (const node of program.body) {
+  for (let node of program.body) {
+    if (node.type === 'ExportNamedDeclaration' && node.declaration) {
+      node = node.declaration;
+    }
     if (node.type !== 'VariableDeclaration') {
       continue;
     }
